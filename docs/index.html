@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RegexLens — Your regex, decoded before you ship it</title>
+    <meta name="description" content="Paste a regular expression and test text: live match highlighting, capture groups broken out, a token-by-token plain-English explanation, a replace preview, and the gotchas that silently break patterns. Runs entirely in your browser." />
+    <script type="module" crossorigin src="./assets/index-DIwQc3Vm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CoQ5LNG7.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#"><span class="dot"></span>RegexLens</a>
+      <nav>
+        <a href="#explain">Explain</a>
+        <a href="#matches">Matches</a>
+        <a href="#gotchas">Gotchas</a>
+      </nav>
+      <a class="gh" href="https://github.com/judd69/regexlens">GitHub ↗</a>
+    </header>
+
+    <main>
+      <section id="explain">
+        <p class="eyebrow">Paste it. Read it. Trust it.</p>
+        <h1>Regex,<br />decoded.</h1>
+        <p class="lede">A regular expression is a sentence written in punctuation. RegexLens translates it back into English — what it matches, group by group, and which trap it is hiding — before you ship it and find out in production.</p>
+
+        <div class="input-card">
+          <label for="pattern">Regular expression</label>
+          <div class="pattern-row">
+            <input id="pattern" type="text" value="<.*>" autocomplete="off" spellcheck="false" />
+            <button id="copy-pattern" class="btn">Copy pattern</button>
+          </div>
+          <div class="flags" role="group" aria-label="Flags">
+            <label><input type="checkbox" id="flag-g" checked /> g — global</label>
+            <label><input type="checkbox" id="flag-i" /> i — ignore case</label>
+            <label><input type="checkbox" id="flag-m" /> m — multiline</label>
+            <label><input type="checkbox" id="flag-s" /> s — dot matches newline</label>
+            <label><input type="checkbox" id="flag-u" /> u — unicode</label>
+          </div>
+          <div class="presets" id="presets"></div>
+
+          <label for="sample" style="margin-top:1.25rem">Test text</label>
+          <textarea id="sample" spellcheck="false"><div>hello</div> and <span>world</span></textarea>
+
+          <div id="error-box" class="error-box hidden"></div>
+        </div>
+
+        <div class="result">
+          <div class="verdict-card">
+            <p class="verdict-label">In plain English</p>
+            <p class="verdict" id="summary">—</p>
+            <div class="verdict-meta"><span id="match-count">—</span></div>
+            <div class="actions">
+              <button id="copy-summary" class="btn btn-accent">Copy summary</button>
+              <button id="copy-link" class="btn btn-light">Copy share link</button>
+            </div>
+          </div>
+
+          <section class="card" id="matches">
+            <h2>Live matches</h2>
+            <p class="card-note">Highlighted in your test text, exactly as the engine sees them.</p>
+            <div class="highlighted" id="highlighted"></div>
+            <div id="matches" style="margin-top:1rem"></div>
+          </section>
+
+          <section class="card">
+            <h2>Token by token</h2>
+            <p class="card-note">Click a token — it morphs active and explains itself. One shape, one explanation at a time.</p>
+            <div class="tokens" id="tokens"></div>
+            <div class="token-detail" id="token-detail"></div>
+          </section>
+
+          <section class="card" id="gotchas">
+            <h2>Gotcha detector</h2>
+            <p class="card-note">The traps that pass code review and still match the wrong thing.</p>
+            <ul class="gotchas" id="gotchas-list"></ul>
+          </section>
+
+          <section class="card">
+            <h2>Replace preview</h2>
+            <p class="card-note">Supports $&amp; (whole match) and $1, $2 … (groups), exactly like JavaScript's replace.</p>
+            <label for="replacement" class="field-label">Replacement</label>
+            <div class="pattern-row">
+              <input id="replacement" type="text" value="[$&]" autocomplete="off" spellcheck="false" />
+              <button id="copy-replace" class="btn">Copy output</button>
+            </div>
+            <div class="replace-out" id="replace-out" style="margin-top:1rem"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>RegexLens runs entirely in your browser. No server, no signup, nothing leaves this page. JavaScript (ECMAScript) regex semantics — other engines differ in details.</p>
+    </footer>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+  </body>
+</html>
