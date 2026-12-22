@@ -71,4 +71,4 @@ TypeScript + Vite + vanilla DOM. Zero runtime dependencies.
 
 ## License
 
-MIT — see the repository for details.
+[MIT](LICENSE)
